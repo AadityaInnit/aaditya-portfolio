@@ -86,13 +86,22 @@ export function Hero() {
       return () => window.removeEventListener("resize", rest);
     }
     let raf = 0;
+    let last = 0;
     let tx = 0, ty = 0, cx = 0, cy = 0;
     { const r = el.getBoundingClientRect(); cx = tx = r.width * 0.72; cy = ty = r.height * 0.32; }
-    const tick = () => {
-      cx += (tx - cx) * 0.12;
-      cy += (ty - cy) * 0.12;
+    // frame-rate independent exponential smoothing: the light lags the cursor like a hand-held candle
+    const tick = (t: number) => {
+      const dt = last ? Math.min(64, t - last) : 16;
+      last = t;
+      const k = 1 - Math.exp(-dt / 110);
+      cx += (tx - cx) * k;
+      cy += (ty - cy) * k;
       set(cx, cy);
-      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5 ? requestAnimationFrame(tick) : 0;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--px", ((cx / r.width) - 0.5).toFixed(4));
+      el.style.setProperty("--py", ((cy / r.height) - 0.5).toFixed(4));
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3) raf = requestAnimationFrame(tick);
+      else { raf = 0; last = 0; }
     };
     const onMove = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
@@ -120,14 +129,14 @@ export function Hero() {
         style={{ background: "radial-gradient(circle 560px at var(--lx, 70%) var(--ly, 30%), rgb(var(--glow) / 0.16), transparent 70%)" }}
       />
       {/* the drawing: faint everywhere, revealed where the light falls */}
-      <svg aria-hidden viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 -z-10 h-full w-full text-gilt opacity-[0.09]" stroke="currentColor">
+      <svg aria-hidden viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" className="hero-drawing pointer-events-none absolute inset-[-2%] -z-10 h-[104%] w-[104%] text-gilt opacity-[0.09]" stroke="currentColor">
         <Construction />
       </svg>
       <svg
         aria-hidden
         viewBox="0 0 1600 1000"
         preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 -z-10 h-full w-full text-gilt opacity-80"
+        className="hero-drawing pointer-events-none absolute inset-[-2%] -z-10 h-[104%] w-[104%] text-gilt opacity-80"
         stroke="currentColor"
         style={{ maskImage: light, WebkitMaskImage: light }}
       >
@@ -135,11 +144,14 @@ export function Hero() {
       </svg>
 
       <div className="mx-auto w-full max-w-[1320px] px-5 pb-16 pt-32 md:px-10 md:pb-24">
-        <p className="eyebrow">Portfolio · MMXXVI</p>
+        <p className="eyebrow rise" style={{ "--delay": "100ms" } as React.CSSProperties}>Portfolio · 2026</p>
         <h1 id="hero-title" className="mt-5 max-w-[14ch] text-[clamp(3.2rem,9vw,8.5rem)] leading-[0.92]">
-          Aaditya Sameer <em className="text-accent">Vichare</em>
+          {["Aaditya", "Sameer"].map((w, i) => (
+            <span key={w} className="rise inline-block" style={{ "--delay": `${220 + i * 140}ms` } as React.CSSProperties}>{w}&nbsp;</span>
+          ))}
+          <em className="rise inline-block text-accent" style={{ "--delay": "520ms" } as React.CSSProperties}>Vichare</em>
         </h1>
-        <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
+        <div className="rise mt-10 grid gap-8 md:grid-cols-[1fr_1fr] md:items-end" style={{ "--delay": "820ms" } as React.CSSProperties}>
           <div>
             <p className="font-sans text-sm uppercase tracking-[0.16em] text-muted">Materials science · Physics · Computation</p>
             <p className="mt-4 max-w-[34rem] text-xl leading-relaxed md:text-[1.35rem]">{person.statement}</p>
@@ -149,10 +161,10 @@ export function Hero() {
           </div>
           <div className="flex flex-wrap gap-x-8 gap-y-3 font-sans text-sm md:justify-end">
             <a href="#work" className="link-quiet">Selected work ↓</a>
-            <a href="#laboratory" className="link-quiet">The band-structure laboratory ↓</a>
+            <a href="#writing" className="link-quiet">Writing ↓</a>
           </div>
         </div>
-        <p className="eyebrow mt-14 hidden [@media(hover:hover)]:block" aria-hidden>Move the cursor: the light follows</p>
+        <p className="eyebrow rise mt-14 hidden [@media(hover:hover)]:block" style={{ "--delay": "1200ms" } as React.CSSProperties} aria-hidden>Move the cursor: the light follows</p>
       </div>
     </section>
   );

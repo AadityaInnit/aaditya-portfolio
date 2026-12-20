@@ -41,7 +41,7 @@ export function WritingDrawer() {
       <div className="flex h-full flex-col">
         <header className="flex items-center justify-between border-b border-rule px-5 py-4 md:px-8">
           <div>
-            <p className="eyebrow">V — Scripta</p>
+            <p className="eyebrow">The Shack · talks · articles</p>
             <h2 id="writing-title" className="text-2xl md:text-3xl">Writing &amp; essays</h2>
           </div>
           <button onClick={close} className="font-sans text-sm text-muted hover:text-accent" aria-label="Close the writing drawer">

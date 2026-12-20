@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme, type Theme } from "@/lib/useTheme";
 import { useWriting } from "./writing/WritingContext";
 
 const links = [
   { href: "#work", label: "Work" },
-  { href: "#laboratory", label: "Laboratory" },
   { href: "#curriculum", label: "Curriculum" },
   { href: "#contact", label: "Contact" },
 ];
@@ -27,7 +26,7 @@ function ThemeToggle() {
       <span aria-hidden className="relative inline-block h-3.5 w-3.5 rounded-full border border-current">
         <span className="absolute inset-0 rounded-full bg-current [clip-path:inset(0_0_0_50%)]" />
       </span>
-      <span className="hidden sm:inline" suppressHydrationWarning>{theme === "light" ? "Lux" : theme === "dark" ? "Umbra" : ""}</span>
+      <span className="hidden sm:inline" suppressHydrationWarning>{theme === "light" ? "Light" : theme === "dark" ? "Dark" : ""}</span>
     </button>
   );
 }
@@ -36,12 +35,21 @@ export function SiteHeader() {
   const { open } = useWriting();
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      setScrolled(window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.current?.style.setProperty("--sp", String(max > 0 ? window.scrollY / max : 0));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, []);
 
   const linkCls = "font-sans text-[0.72rem] uppercase tracking-[0.2em] text-muted transition-colors hover:text-accent";
@@ -52,6 +60,7 @@ export function SiteHeader() {
         scrolled || menu ? "border-b border-rule bg-bg/88 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
+      <div ref={progress} aria-hidden className="scroll-progress absolute inset-x-0 bottom-[-1px] h-px bg-accent" />
       <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-5 md:px-10">
         <a href="#top" className="font-display text-xl tracking-wide text-ink" aria-label="Aaditya Vichare, back to top">
           A<span className="text-accent">·</span>V

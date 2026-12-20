@@ -2,14 +2,14 @@
 
 A static, single-page portfolio built with Next.js 16, TypeScript and Tailwind 4, in a
 "chiaroscuro editorial" style: museum-catalogue plates for projects, a light/dark (Lux/Umbra)
-toggle, a writing codex, and a live band-structure laboratory.
+toggle, a writing codex, and a scroll-pinned project deck: the first section holds the page while
+three project cards stack onto the screen, then releases it.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # physics unit tests (vitest)
 npm run build      # static export to out/ (runs the writing ingest first)
 ```
 
@@ -19,8 +19,7 @@ npm run build      # static export to out/ (runs the writing ingest first)
 | --- | --- |
 | `src/content/profile.ts` | Every biographical fact, each tagged with its source (`[CV]`, `[PF]` technical portfolio, `[MIC]` hackathon README, `[QKB]` qkernel-bench README). |
 | `src/content/writing.ts` | Writing index: CV-listed pieces plus whatever `scripts/ingest-writing.mjs` finds in `sources/writing/`. |
-| `src/lib/physics.ts` | SSH chain (Bloch bands, winding number, open-chain diagonalisation), square and honeycomb tight-binding, Brillouin zones, density of states. Tested in `tests/physics.test.ts`. |
-| `src/components/lab/` | The interactive band-structure explorer (canvas). |
+| `src/components/WorkDeck.tsx` | The pinned project deck (sticky stage, stacked cards, flip-for-caveats, figure switcher). Falls back to a plain list under `prefers-reduced-motion`. |
 | `public/figures/` | Figures taken from the project repositories, converted to WebP. |
 
 ## Adding writing

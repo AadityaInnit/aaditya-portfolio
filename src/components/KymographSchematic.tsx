@@ -58,7 +58,7 @@ export function KymographSchematic() {
             })}
             <g className="font-mono" fontSize="12" fill="currentColor">
               <text x="700" y="362">wavelength λ →</text>
-              <text x="566" y="200" transform="rotate(-90 566 200)" textAnchor="middle">time t →</text>
+              <text x="570" y="200" transform="rotate(-90 570 200)" textAnchor="middle" fontSize="11">time t →</text>
               <text x="818" y="125" fontSize="11">off (blinking)</text>
               <text x="818" y="262" fontSize="11">spectral shift</text>
             </g>
