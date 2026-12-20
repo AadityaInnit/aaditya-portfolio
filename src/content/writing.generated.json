@@ -1,0 +1,329 @@
+[
+  {
+    "id": "shack-foreword",
+    "title": "Foreword",
+    "kind": "Foreword",
+    "venue": "The Shack",
+    "form": "prose",
+    "order": 0,
+    "collection": "shack",
+    "excerpt": [
+      "I write to commemorate or to revisit the murky marshes of truth and the past. Swayed by memory and moved by thought, these endeavours but seldom end up as a reflective piece. Nonetheless, what's a mirror for one might be mere glass to another when sighted through lenses of varying discretion. I beseech the reader to welcome the following and let it be up to one's humours to judge it by their own beliefs."
+    ],
+    "sourceFile": "sources/writing/shack/00-foreword.md"
+  },
+  {
+    "id": "shack-ode-france",
+    "title": "Ode à France",
+    "kind": "Poem",
+    "venue": "The Shack",
+    "note": "In French",
+    "form": "verse",
+    "order": 1,
+    "collection": "shack",
+    "excerpt": [
+      "Le monde est-il à vous?",
+      "C'est le pays du vin doux",
+      "C'est le pays où tu as perdu",
+      "tout désespoir et tout chagrin",
+      "avec nostalgie chaque matin",
+      "vous revivez la nuit étoilée d'avant",
+      "Le passé s'efface comme du satin",
+      "C'est le pays de Daft Punk",
+      "C’est le pays de la French Touch",
+      "et de toute musique tourbillonnante",
+      "qui vous émeut, vous enchante",
+      "le monde reste immobile"
+    ],
+    "sourceFile": "sources/writing/shack/01-ode-france.md"
+  },
+  {
+    "id": "shack-gripping-grim-tales-of-a-grieving-heart",
+    "title": "Gripping Grim Tales of a Grieving Heart",
+    "kind": "Poem",
+    "venue": "The Shack",
+    "note": "Two distinct tales of a continuum of unruly phases; title-less, they are reminders of the long lost and yet feebly present",
+    "form": "verse",
+    "order": 2,
+    "collection": "shack",
+    "excerpt": [
+      "Four bleak days in December,",
+      "Not even the sun doth remember,",
+      "Where it rose and where would it set,",
+      "For whence it did, all it met",
+      "Was another day anew.",
+      "Wherefore was it so different",
+      "Nay, twas just as apparent",
+      "As there be tween a sea",
+      "Of dusk and dawn set free",
+      "Twas another day anew.",
+      "Familiar faces I've never seen,",
+      "Dreamt of that gleam ever since,"
+    ],
+    "sourceFile": "sources/writing/shack/02-gripping-grim-tales-of-a-grieving-heart.md"
+  },
+  {
+    "id": "shack-parthenocarpy",
+    "title": "Parthenocarpy",
+    "kind": "Poem",
+    "venue": "The Shack",
+    "form": "verse",
+    "order": 3,
+    "collection": "shack",
+    "excerpt": [
+      "Parthenocarpy noun",
+      "/ˈpɑːθɪnə(ʊ)ˌkɑːpi/",
+      "the development of a fruit without prior fertilization.",
+      "“Who ponders upon cost more than a wounded soldier? He who has endured by compulsion and suffered by choice.”",
+      "Countless knells have rung by then",
+      "Yet he stands – a satchel and Bren",
+      "Tremors along fields and the wren",
+      "Perches by chance and fills in vain",
+      "The somberness and dulcet rain",
+      "Pours along the bleeding fast train",
+      "It seemed a ride through cruel pain",
+      "Wrapped up by the fervour’s strain"
+    ],
+    "sourceFile": "sources/writing/shack/03-parthenocarpy.md"
+  },
+  {
+    "id": "shack-the-cost-of-recognition",
+    "title": "The Cost of Recognition",
+    "kind": "Poem",
+    "venue": "The Shack",
+    "form": "verse",
+    "order": 4,
+    "collection": "shack",
+    "excerpt": [
+      "Cognition noun",
+      "/kɒɡˈnɪʃ(ə)n/",
+      "the mental action or process of acquiring knowledge and understanding through thought, experience, and the senses.",
+      "Indian mythology – a vast and reflective source of moral values – has a minuscule division: the tale of victory or Jaya. In this tale, now more famously called the Mahabharata, is a man of wondrous virtues, yet subject to bigotry - Karna.",
+      "Methinks I have bled and worn myself out of dignity,",
+      "I had strived for it – much more than I ever received,",
+      "Should I serve my soul and purpose for the prosperity",
+      "That I was bestowed by pioneers of Wrong and be grieved,",
+      "That my mother weeps for service and another for malice?",
+      "Who was misdirected, tell me O enlightened one? Was it me",
+      "Whence my deeds took birth? Alas, I am puzzled by whom",
+      "I should consider my mother – the one who had borne me"
+    ],
+    "sourceFile": "sources/writing/shack/04-the-cost-of-recognition.md"
+  },
+  {
+    "id": "shack-what-next-paths-to-ponder-upon",
+    "title": "What next? Paths to Ponder upon",
+    "kind": "Poem",
+    "venue": "The Shack",
+    "form": "verse",
+    "order": 5,
+    "collection": "shack",
+    "excerpt": [
+      "Shreynee (श्रेणी)",
+      "-   \tGrade, category, rank or class",
+      "“Mind your trifles”, sweetest fall bespeaks,",
+      "It knows the stigma of treacherous rains,",
+      "Yet values rank as tranquil coldness peaks,",
+      "Though verdancy shrivels, mark its pains.",
+      "“Mind your trifles”, trill the fallen stains",
+      "upon sepia parchments resound truces in vain",
+      "Which fell through by treason? Nay, grains",
+      "of trifles that grew plotted trees of disdain",
+      "Stiffen stance, sense stature, strut not the slain.",
+      "Swift move the sands in glass, choose wisely,"
+    ],
+    "sourceFile": "sources/writing/shack/05-what-next-paths-to-ponder-upon.md"
+  },
+  {
+    "id": "shack-a-verdant-world-s-tale",
+    "title": "A Verdant World’s Tale",
+    "kind": "Poem",
+    "venue": "The Shack",
+    "form": "verse",
+    "order": 6,
+    "collection": "shack",
+    "excerpt": [
+      "I was greeted, in my tranced stroll, by a tree",
+      "Upright as a monument, old as time.",
+      "The void filled with a ruffling breeze,",
+      "Enlighted the greatly spread cyme.",
+      "A conspicuous cluster drew me,",
+      "As it bellowed the tale of a griming world.",
+      "Its plea subdued the others’ melodies,",
+      "And the inflorescence’s leaves displayed,",
+      "A homogenous world but inconsistent.",
+      "The midrib parted the two sides indicated:",
+      "The singed, incised into industries,",
+      "And the lively, carved sustainable."
+    ],
+    "sourceFile": "sources/writing/shack/06-a-verdant-world-s-tale.md"
+  },
+  {
+    "id": "shack-the-pillars-of-light",
+    "title": "The Pillars of Light",
+    "kind": "Poem",
+    "venue": "The Shack",
+    "form": "verse",
+    "order": 7,
+    "collection": "shack",
+    "excerpt": [
+      "A person with a perfect profession,",
+      "With an unadorned motto of spreading education.",
+      "A being quite indistinguishable,",
+      "A keen intellect, honest and stable;",
+      "A vast resource possessed by humanity,",
+      "Fuelled with the indifferent ideas of responsibility,",
+      "A treasure in the lost sea of intelligence,",
+      "That entreasures the gold of perfect confidence.",
+      "The very roots of constant progression,",
+      "Yet, under the soil, devoid of recognition.",
+      "A simple life; exceptionally plain,",
+      "But lies within, the happiness, of their students’ gain."
+    ],
+    "sourceFile": "sources/writing/shack/07-the-pillars-of-light.md"
+  },
+  {
+    "id": "shack-the-moon",
+    "title": "The Moon",
+    "kind": "Poem",
+    "venue": "The Shack",
+    "note": "From “the war of seas”",
+    "form": "verse",
+    "order": 8,
+    "collection": "shack",
+    "excerpt": [
+      "And thee art the moon,",
+      "beaming such with glee,",
+      "and cometh the night soon,",
+      "setting the darkness free,",
+      "And may the undead rise,",
+      "from the 'yards of uncertain demise,",
+      "and lurks thy shadow to capture,",
+      "any glee in sight.",
+      "May thee shine with merriment,",
+      "yet thee art the serpent,",
+      "which slithers through the moonlight,",
+      "but thee art the only sun of the night."
+    ],
+    "sourceFile": "sources/writing/shack/08-the-moon.md"
+  },
+  {
+    "id": "shack-the-genesis-of-an-aeon",
+    "title": "The Genesis of an Aeon",
+    "kind": "Poem",
+    "venue": "The Shack",
+    "form": "verse",
+    "order": 9,
+    "collection": "shack",
+    "excerpt": [
+      "Time eventually approaches misery, steady and slow,",
+      "As the weeds that spread and the winds that blow.",
+      "We managed to grow and expand our branches far and wide,",
+      "But the seeds we bore made the soil where we grew subside.",
+      "And once we perceive our roots have dried,",
+      "We uproot ourselves and wilt over time.",
+      "We have shined and prospered with our greatness and mind,",
+      "As the waxing moon, but only to be moonblind,",
+      "Of the waning that shall be inevitable and grim.",
+      "And of the fate of our own seeds, who have fallen victim,",
+      "To our disdain and prejudice which have fuelled ambitions,",
+      "Since the beginning of time and discovery."
+    ],
+    "sourceFile": "sources/writing/shack/09-the-genesis-of-an-aeon.md"
+  },
+  {
+    "id": "shack-an-asymptote-of-perfection",
+    "title": "An Asymptote of Perfection",
+    "kind": "Poem",
+    "venue": "The Shack",
+    "form": "verse",
+    "order": 10,
+    "collection": "shack",
+    "excerpt": [
+      "This has been, and will be, the most enlightening of all,",
+      "The journeys and trips that could ever be.",
+      "It began with seeking glee in learning and small,",
+      "And it will conclude with wisdom and jolly.",
+      "Much was simple and diffident inaugurally,",
+      "Soon, however, with radical actions",
+      "And persistent guidance adamantly,",
+      "Academics, renewed and shaped were dispositions.",
+      "With shelves increasingly becoming gilded,",
+      "I could thus explore within and without.",
+      "Every opportunity provided; accepted,",
+      "As an assessment for what I am about."
+    ],
+    "sourceFile": "sources/writing/shack/10-an-asymptote-of-perfection.md"
+  },
+  {
+    "id": "shack-temporal-ripples-of-the-dissonant-mind",
+    "title": "Temporal Ripples of the Dissonant Mind",
+    "kind": "Story",
+    "venue": "The Shack",
+    "note": "7th Avenue, Edward Lane",
+    "form": "prose",
+    "order": 11,
+    "collection": "shack",
+    "excerpt": [
+      "A bleak winter was experienced by Hopsville, Virginia. In 7th Avenue, Edward Lane, lived a young boy of 14, Thomas Edward. A treacherous journey lay in front of him. Would God's supernatural power, grace and divine favour him along the journey?",
+      "Edward lane was always considered to be mysterious. The mist, flickering street lights and eerie sounds would make it more horrific than ever. Thomas would have to take Edward lane while going to school during winters, as the alternative route, Grace road, would be clogged and jammed with snow.",
+      "Thomas left for school on an overcast morning on Monday. The weather was biting and boisterous. He had to travel on foot as no bus driver would dare to go to Edward lane. As he walked a few hundred feet away from the scarce habitation of Edward Lane, he heard footsteps approaching him. He stepped, and gasped. He felt a large hand on his shoulder."
+    ],
+    "sourceFile": "sources/writing/shack/11-temporal-ripples-of-the-dissonant-mind.md"
+  },
+  {
+    "id": "shack-lost-and-found",
+    "title": "Lost and Found",
+    "kind": "Story",
+    "venue": "The Shack",
+    "form": "prose",
+    "order": 12,
+    "collection": "shack",
+    "excerpt": [
+      "Several tales have been told before of the bottled ship of Gibraltar. Some say it belonged to the French, others say it was a decorative piece in the ship of a Spanish pirate. Many are of the opinion that it was in the office of some English captain. Although it was but a piece of decoration, its finding could reveal the entire naval history of western Europe.",
+      "Two weeks ago, some village boys from the east coast of Madagascar reported to the British embassy about a ‘rather peculiar’ finding. The poor teenagers said that they were off fishing and their net soon got entangled over a shiny bottle of glass. It was filthy and full of seaweed, they reported and they thought it to be one of the several hundreds of bottles often found floating in the deep, wide Indian Ocean."
+    ],
+    "sourceFile": "sources/writing/shack/12-lost-and-found.md"
+  },
+  {
+    "id": "shack-the-gleam-of-the-moonlight",
+    "title": "The Gleam of the Moonlight",
+    "kind": "Story",
+    "venue": "The Shack",
+    "note": "Won the 2nd Prize in the iStories Inter-school competition",
+    "form": "prose",
+    "order": 13,
+    "collection": "shack",
+    "excerpt": [
+      "We had successfully set foot on the hills of Yorkshire that day, but in order to finish the expedition we still had the mountains of Scotland to explore. Nonetheless, the captivating scenery of Yorkshire and its lush summer forests and wildlife caught my eye, and I soon realized I had meandered away from the group. I grabbed the pocket compass from my right pocket and noticed that I was heading south – right opposite to the direction we were supposed to go."
+    ],
+    "sourceFile": "sources/writing/shack/13-the-gleam-of-the-moonlight.md"
+  },
+  {
+    "id": "shack-a-gateway-to-intangible-reality",
+    "title": "A Gateway to Intangible Reality",
+    "kind": "Essay",
+    "venue": "The Shack",
+    "form": "prose",
+    "order": 14,
+    "collection": "shack",
+    "excerpt": [
+      "My bedroom window, being the only window of the apartment that does not look into the society itself, is a means to virtually experience nature. Geographically, the window perfectly encounters the breeze at night, carrying with it sounds and fragrances. Moreover, a gaze through it is a detour from the urban world as the view is filled with herbaceous vegetation along with birds and occasionally arboreal animals. The window, for me, opens the apartment up to fresh sunlight in the morning, the sounds of birds in the afternoon and the breeze in the evening."
+    ],
+    "sourceFile": "sources/writing/shack/14-a-gateway-to-intangible-reality.md"
+  },
+  {
+    "id": "shack-",
+    "title": "...नवसृजन की ओर",
+    "kind": "Story",
+    "venue": "The Shack",
+    "note": "In Hindi",
+    "form": "prose",
+    "order": 15,
+    "collection": "shack",
+    "excerpt": [
+      "लिखित मानव इतिहास के पाँच हजार वर्षों में से मध्यकालीन युग की १४वी सदी में बसी है हमारी कहानी। इस सुस्थिर व शांत प्रतीत होने वाले समय-काल में, जर्मनी तथा फ्रांस के बीच बह रही राईन नामक नदी के किनारे की दोनों ओर निर्मित हुआ था एक स्वतंत्र राज्य, पैलटाईन। इस राज्य की जनता दोनों फ्रांस तथा जर्मनी के साथ राईन नदी द्वारा व्यापार तथा परिवहन संचालित करती थी। दोनों प्रतिवेशी राज्य पैलटाईन से संतोषजनक संबंध रखते थे, परंतु, युद्ध के दौरान, पैलटाईन निवासी निष्पक्ष रहते थे। वे ऐसी स्थितियों में पहाडियों का आश्रय ज़रूर लेते थे किंतु, अपने एकमात्र संसाधन - राईन नदी से वे दूर नही रह सकते थे।"
+    ],
+    "sourceFile": "sources/writing/shack/15-navsrujan.md"
+  }
+]

@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Theme is a data attribute on <html>, set before first paint by the inline script in layout.tsx */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Palette: "Vellum" (light) and "Umbra" (dark).
+ * sinopia = the red-earth pigment of Renaissance underdrawings; gilt = gold leaf.
+ * Text/background pairs meet WCAG AA (muted ≥ 4.5:1 on bg in both themes).
+ */
+:root,
+[data-theme="light"] {
+  --bg: #f3eee4;
+  --surface: #ebe4d6;
+  --mat: #faf7f0;
+  --ink: #17130e;
+  --muted: #5b5244;
+  --rule: #cdbfa8;
+  --accent: #9a3a1a;
+  --gilt: #7a5d1a;
+  --glow: 154 58 26;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0d0b09;
+  --surface: #16120e;
+  --mat: #1c1712;
+  --ink: #ede5d5;
+  --muted: #a89c87;
+  --rule: #2f2820;
+  --accent: #d9774a;
+  --gilt: #c9a45c;
+  --glow: 233 178 102;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-mat: var(--mat);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-gilt: var(--gilt);
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Garamond, serif;
+  --font-serif: var(--font-garamond), "EB Garamond", Garamond, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    font-feature-settings: "kern", "liga", "onum";
+    text-rendering: optimizeLegibility;
+    transition: background-color 400ms ease, color 400ms ease;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Paper grain: a faint, static noise texture over the whole page */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  [data-theme="dark"] .grain::before { mix-blend-mode: screen; opacity: 0.035; }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .smallcaps { font-variant-caps: all-small-caps; letter-spacing: 0.06em; }
+  .numeral { font-family: var(--font-display); font-variant-numeric: lining-nums; }
+
+  /* Passe-partout: figures are mounted like plates in a catalogue */
+  .mat {
+    background: var(--mat);
+    border: 1px solid var(--rule);
+    padding: clamp(0.6rem, 1.6vw, 1.25rem);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.03), 0 24px 48px -32px rgb(0 0 0 / 0.45);
+  }
+  .mat img { background: #fff; }
+
+  .link-quiet {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    transition: text-decoration-color 200ms ease, color 200ms ease;
+  }
+  .link-quiet:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  .dropcap::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 3.6em;
+    line-height: 0.82;
+    padding: 0.06em 0.08em 0 0;
+    color: var(--accent);
+  }
+
+  /* Range inputs styled as fine instrument sliders */
+  .slider { appearance: none; width: 100%; height: 1.5rem; background: transparent; cursor: pointer; }
+  .slider::-webkit-slider-runnable-track { height: 1px; background: var(--muted); }
+  .slider::-moz-range-track { height: 1px; background: var(--muted); }
+  .slider::-webkit-slider-thumb {
+    appearance: none; width: 0.85rem; height: 0.85rem; margin-top: -0.42rem;
+    border-radius: 999px; background: var(--bg); border: 1.5px solid var(--accent);
+  }
+  .slider::-moz-range-thumb { width: 0.85rem; height: 0.85rem; border-radius: 999px; background: var(--bg); border: 1.5px solid var(--accent); }
+}
+
+/* Writing drawer: slides in from the right (entry animation via @starting-style) */
+.writing-drawer {
+  transform: translateX(0);
+  transition: transform 460ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+@starting-style {
+  .writing-drawer[open] { transform: translateX(100%); }
+}
+html:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }

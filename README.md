@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aaditya Sameer Vichare — portfolio
 
-## Getting Started
+A static, single-page portfolio built with Next.js 16, TypeScript and Tailwind 4, in a
+"chiaroscuro editorial" style: museum-catalogue plates for projects, a light/dark (Lux/Umbra)
+toggle, a writing codex, and a live band-structure laboratory.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm test           # physics unit tests (vitest)
+npm run build      # static export to out/ (runs the writing ingest first)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What is where
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | Contents |
+| --- | --- |
+| `src/content/profile.ts` | Every biographical fact, each tagged with its source (`[CV]`, `[PF]` technical portfolio, `[MIC]` hackathon README, `[QKB]` qkernel-bench README). |
+| `src/content/writing.ts` | Writing index: CV-listed pieces plus whatever `scripts/ingest-writing.mjs` finds in `sources/writing/`. |
+| `src/lib/physics.ts` | SSH chain (Bloch bands, winding number, open-chain diagonalisation), square and honeycomb tight-binding, Brillouin zones, density of states. Tested in `tests/physics.test.ts`. |
+| `src/components/lab/` | The interactive band-structure explorer (canvas). |
+| `public/figures/` | Figures taken from the project repositories, converted to WebP. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding writing
 
-## Learn More
+Drop `.md`, `.txt` or `.html` files into `sources/writing/{shack,tedx,other}/` and rebuild.
+Optional front matter: `title`, `date`, `venue`, `kind`, `form: verse`, `excerpt_start`,
+`excerpt_lines`, `note`, `order`. A file in `sources/writing/tedx/` adds a transcript excerpt
+to the TEDxYouth talk. See `sources/README.md`.
 
-To learn more about Next.js, take a look at the following resources:
+## Content policy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Nothing on the site is invented. Metrics come verbatim from the CV, the technical portfolio,
+or the project READMEs; the single-molecule work shows a labelled schematic, not lab data.
+Phone number and date of birth are deliberately left out.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy
 
-## Deploy on Vercel
+**GitHub Pages** — `.github/workflows/pages.yml` builds on every push to `main` with
+`BASE_PATH=/<repo-name>` and publishes `out/`. In the repository settings, Pages → Source must
+be "GitHub Actions".
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Vercel / Netlify / a user site** — build without `BASE_PATH` (`npm run build`) and serve `out/`.
