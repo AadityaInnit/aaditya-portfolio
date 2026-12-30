@@ -1,13 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useTheme, type Theme } from "@/lib/useTheme";
 import { useWriting } from "./writing/WritingContext";
 
+// Links go through next/link so they carry the base path and work from /work/[slug] pages too.
 const links = [
-  { href: "#work", label: "Work" },
-  { href: "#curriculum", label: "Curriculum" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#work", label: "Work" },
+  { href: "/#about", label: "About" },
+  { href: "/#curriculum", label: "Curriculum" },
+  { href: "/#off-hours", label: "Off hours" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 function ThemeToggle() {
@@ -56,18 +60,19 @@ export function SiteHeader() {
 
   return (
     <header
+      style={{ viewTransitionName: "site-header" }}
       className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color] duration-300 ${
         scrolled || menu ? "border-b border-rule bg-bg/88 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
       <div ref={progress} aria-hidden className="scroll-progress absolute inset-x-0 bottom-[-1px] h-px bg-accent" />
       <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-5 md:px-10">
-        <a href="#top" className="font-display text-xl tracking-wide text-ink" aria-label="Aaditya Vichare, back to top">
-          A<span className="text-accent">·</span>V
-        </a>
+        <Link href="/" className="font-mono text-sm tracking-[0.12em] text-ink" aria-label="Aaditya Vichare, home">
+          <span className="text-muted">[</span> A<span className="text-accent">·</span>V <span className="text-muted">]</span>
+        </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
-          {links.map((l) => <a key={l.href} href={l.href} className={linkCls}>{l.label}</a>)}
+        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+          {links.map((l) => <Link key={l.href} href={l.href} className={linkCls}>{l.label}</Link>)}
           <button type="button" onClick={() => open()} className={linkCls}>Writing</button>
           <span className="h-4 w-px bg-rule" aria-hidden />
           <ThemeToggle />
@@ -92,11 +97,11 @@ export function SiteHeader() {
           <ul className="space-y-4">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setMenu(false)} className="font-display text-2xl">{l.label}</a>
+                <Link href={l.href} onClick={() => setMenu(false)} className="font-display text-2xl font-semibold tracking-tight">{l.label}</Link>
               </li>
             ))}
             <li>
-              <button type="button" onClick={() => { setMenu(false); open(); }} className="font-display text-2xl">Writing</button>
+              <button type="button" onClick={() => { setMenu(false); open(); }} className="font-display text-2xl font-semibold tracking-tight">Writing</button>
             </li>
           </ul>
         </nav>

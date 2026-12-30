@@ -6,6 +6,9 @@
  *   [PF]   ~/Downloads/Aaditya_Technical_Portfolios_and_Updated_README/ (Technical_Portfolio_*.docx, README.md)
  *   [MIC]  ~/mic_hackathon_122/README.md
  *   [QKB]  ~/Downloads/qkernel-bench/README.md (+ SUBMISSION.md for track/date)
+ *   [LI]   sources/Profile.pdf (LinkedIn profile export, Dec 2026)
+ *   [WOW]  sites.google.com/view/wordsaofswisdomv ("The Rustic Recluse": home, the-shack, music, the-album,
+ *          java-codes, the-showcase pages, read 2026-12-30)
  *
  * Deliberately omitted: phone number and date of birth (on the CV, but private), and CPI/grades
  * (the CV and the portfolio documents disagree, so neither is shown until confirmed).
@@ -22,6 +25,7 @@ export const person = {
   email: "asvlh44@gmail.com", // [CV] mailto link
   linkedin: "https://www.linkedin.com/in/aadityasameervichare", // [CV] hyperlink
   github: "https://github.com/AadityaInnit",
+  location: "Mumbai Metropolitan Region", // [LI]
 };
 
 export type Figure = { src: string; w: number; h: number; alt: string; caption: string };
@@ -125,7 +129,7 @@ export const plates: Plate[] = [
     subtitle: "Automated emitter detection and spectral tracking in microscopy image stacks",
     date: "February – May 2026", // [CV]
     medium: "MATLAB · image processing",
-    provenance: "Single-molecule spectroscopy, Prof. Arindam Choudhary, IIT Bombay", // [CV]
+    provenance: "Single-molecule spectroscopy, Prof. Arindam Chowdhury, IIT Bombay", // [CV]
     summary:
       "A pipeline for time-resolved TIFF stacks recorded through a transmission grating. It finds emitters in the zeroth-order image from a maximum-intensity projection, a robust threshold and a local Gaussian shape test, then extracts each emitter's first-order spectrum as a kymograph with percentile background correction, and tracks a fixed three-Gaussian decomposition of the zero-phonon line and sidebands over time.", // [PF] README
     findings: [
@@ -186,16 +190,139 @@ export const education = [
   { degree: "B.S. (online), Data Science & AI", school: "IIT Guwahati", year: "2029" }, // [CV] [PF]
 ];
 
-export const experience = [
+export type Role = { role: string; org: string; date: string; place?: string; points: string[]; href?: string };
+
+/** Every role on the LinkedIn export [LI], newest first, plus the CV research role [CV]. */
+export const experience: Role[] = [
   {
-    role: "Junior Design Engineer, Vehicle Dynamics", org: "IITB Racing", date: "Dec 2025 – present",
-    points: ["Lap-time simulation and optimisation in MATLAB, Simulink and Simscape Multibody", "Showcased the 2025 D1 car at the Navi Mumbai F4 race and TechConnect, IIT Bombay"], // [CV]
-  },
+    role: "WiDS Mentor, Quantum Machine Learning", org: "Analytics Club, IIT Bombay", date: "Dec 2026 – present",
+    points: [
+      "Mentoring a group of 10 students on a Quantum Machine Learning project in Winter in Data Science",
+      "From the fundamentals of quantum computing, circuits and classical ML to quantum kernels inside classical models",
+    ],
+  }, // [LI]
   {
-    role: "Single-molecule spectroscopy automation", org: "Prof. Arindam Choudhary, IIT Bombay", date: "Feb – May 2026",
-    points: ["MATLAB automation of particle emission-spectrum analysis from image stacks", "Image-processing and data-extraction pipeline for multi-frame microscopy datasets"], // [CV]
-  },
+    role: "Academic Secretary", org: "Metals and Materials Association, IIT Bombay", date: "Nov 2026 – present",
+    points: [
+      "Coordinates academic activities and supports MEMS undergraduates with academic and registration processes",
+      "Helps plan departmental events and runs the election of Class Representatives",
+    ],
+  }, // [LI]
+  {
+    role: "Junior Design Engineer, Vehicle Dynamics", org: "IIT Bombay Racing", date: "Aug 2026 – present",
+    points: [
+      "Lap-time simulation and parameter studies in MATLAB and Simulink",
+      "Vehicle Dynamics Blockset workflows for skidpad, slalom and lap-time simulation",
+      "Mechanical-system modelling in Simscape Multibody",
+    ],
+    href: "https://github.com/AadityaInnit/VD_Racing_Team_IITB_Simulink",
+  }, // [LI]
+  {
+    role: "Coordinator, The Nexus", org: "Techfest, IIT Bombay", date: "May 2026 – present",
+    points: [
+      "Editorial content for The Nexus, Techfest's official newsletter channel on LinkedIn",
+      "Feature pieces on humanoid robotics and India's drone industry, and on AI meets quantum computing",
+    ],
+  }, // [LI]
+  {
+    role: "Single-molecule spectroscopy automation", org: "Prof. Arindam Chowdhury, IIT Bombay", date: "Feb – May 2026",
+    points: ["MATLAB automation of particle emission-spectrum analysis from image stacks", "Image-processing and data-extraction pipeline for multi-frame microscopy datasets"],
+  }, // [CV]
+  {
+    role: "Organizer, Literarium", org: "Literati, IIT Bombay", date: "Feb – Mar 2026",
+    points: ["Core organising team for Literarium, a flagship Literati event", "Ran the Western-themed “Guns N’ Proses” stall: literature trivia and target shootouts"],
+  }, // [LI]
+  {
+    role: "Trainee, Mechanical Subsystem", org: "IIT Bombay Racing", date: "Dec 2025 – Aug 2026",
+    points: ["SolidWorks for suspension CAD", "ANSYS Mechanical and FEM/FEA workflows for structural studies", "Showcased the 2025 D1 car at the Navi Mumbai F4 race and TechConnect, IIT Bombay"],
+  }, // [LI] [CV]
+  {
+    role: "Panelist", org: "Insight, IIT Bombay", date: "Oct 2025 – Jan 2026",
+    points: ["Wrote “Measuring the Pathways in IITB: A satirical take on roads across institute”"],
+    href: "https://insightiitb.org/measuring-the-pathways-in-iitb-a-satirical-take/",
+  }, // [LI]
+  {
+    role: "Engineering Trainee, Airframe & Recovery", org: "IITB Rocket Team", date: "Oct – Dec 2025",
+    points: ["DelftX Introduction to Aerospace Structures and Materials", "CAD for structural components in SolidWorks and Fusion 360"],
+  }, // [LI]
+  {
+    role: "Organizer, Lectures", org: "Techfest, IIT Bombay", date: "Sep 2025 – May 2026",
+    points: [
+      "Scripted and hosted a Techfest lecture by ISRO Chairman Dr. V. Narayanan",
+      "Space Symposium with Gaganyaan astronauts Grp. Capts. Shubhanshu Shukla, Prasanth Nair and Angad Prasad, for 1,000+ people",
+    ],
+  }, // [LI]
+  {
+    role: "Assistant Head Boy", org: "St. John's Universal School", date: "Sep 2022 – Apr 2023",
+    points: ["Hosted and organised the school's cultural and annual events for 2022–23", "Proposed and drafted a school constitution"],
+  }, // [LI]
+  { role: "Head Boy (primary)", org: "St. John's Universal School", date: "Sep 2017 – Mar 2018", points: ["Primary student representative"] }, // [LI]
 ];
+
+/** LinkedIn "About", verbatim apart from paragraph breaks. [LI] */
+export const about = [
+  "I’m an undergraduate at IIT Bombay pursuing a B.Tech. in Metallurgical Engineering and Materials Science, alongside a B.S. in Data Science and AI from IIT Guwahati and a Minor in Physics.",
+  "My research interests lie at the intersection of quantum materials, condensed matter physics, and computational materials science. I’m particularly interested in understanding how electronic structure, quantum phenomena, and material properties connect, and how computational modelling can help investigate these relationships.",
+  "Alongside this, I work on Formula Student vehicle-dynamics simulations with IIT Bombay Racing and explore quantum computing, scientific computing, and machine learning through independent projects.",
+  "I enjoy working across disciplines, building models from first principles, and using code to investigate complex physical systems.",
+];
+
+export const headline = "IITB MEMS ’29 · IITG DSAI · IITB Racing · INAO & JS-OCSC qualifier · #75 globally, PennyLane QHack ’26"; // [LI]
+
+export const certifications = [
+  "IBM PLUS Qiskit Fall Fest 2026, Certificate of Participation",
+  "Microsoft Azure AI Essentials, Professional Certificate (Microsoft & LinkedIn)",
+  "AI Fluency for students, Certificate of completion",
+  "Public Speaking Skills, Professional Certificate, Toastmasters International",
+  "MSCE Scholarship, Maharashtra Rank 6",
+]; // [LI]
+
+export const languages = [
+  { name: "English", level: "Full professional" },
+  { name: "Hindi", level: "Native" },
+  { name: "Marathi", level: "Native" },
+  { name: "French", level: "Elementary" },
+  { name: "German", level: "Elementary" },
+  { name: "Spanish", level: "Elementary" },
+]; // [LI]
+
+/** Off the clock: facts from the home page of The Rustic Recluse [WOW]. */
+export const offHours = [
+  "Go-kart racer and a “moderately decent” laser-tag player",
+  "Played the piano for the school band, twice",
+  "Played the lead, Emperor Ashoka, at the school annual day; monologues and elocution",
+  "Can get from Hermann Göring to the Airbus A380 in a single sitting: WWII aviation, space and motorsport",
+  "Top Gear, The Grand Tour, James May documentaries and Harry Potter marathons",
+  "Spanish and German on Duolingo, with French added",
+  "Photography, and electronic music under the alias RageCon",
+];
+
+export const music = {
+  alias: "RageCon",
+  spotify: "https://open.spotify.com/artist/6uPAfgWWfVMjITMPjuhUEn",
+  apple: "https://music.apple.com/profile/AadityaVichare",
+  influences: ["Daft Punk: Discovery", "Random Access Memories", "TRON: Legacy (Complete Edition)"],
+  tracks: [
+    "Apollo's Odyssey", "Blimey (1)", "The after hours by Rubble Town", "Get your tacos!", "Reconstructing Chinese Rhythms",
+    "Spatial Interlude", "Nine mines", "Dummkopf", "8-Bit's Dreams", "Smarter Punk", "Bliss", "Misfits", "Slyly Riding", "Slip's Up",
+  ],
+}; // [WOW] music page
+
+export const javaPrograms = [
+  "π from the Basel problem", "e from (1 + 1/n)ⁿ", "The Monty Hall problem", "Logarithms in any base", "eˣ by series expansion",
+  "e^(ix) by Euler's formula", "De Moivre's formula", "Buffon's needle", "A Java Sorting Hat", "A Java Fruit Akinator",
+  "Java Sine Wave", "Zodiac signs", "Blood-bank compatibility", "Tic-tac-toe", "Gravity simulation", "Your age in days",
+  "Fun with sines", "Hand cricket",
+]; // [WOW] java-codes page (titles only)
+
+export const siteLinks = {
+  recluse: "https://sites.google.com/view/wordsaofswisdomv",
+  java: "https://sites.google.com/view/wordsaofswisdomv/java-codes",
+  music: "https://sites.google.com/view/wordsaofswisdomv/music",
+  showcase: "https://sites.google.com/view/wordsaofswisdomv/the-showcase",
+};
+
+
 
 /** Honours, as on the CV. `figure` is the engraved numeral; `text` the inscription. */
 export const honours = [
@@ -205,7 +332,9 @@ export const honours = [
   { figure: "99.83", text: "percentile, JEE Main 2025" },
   { figure: "717th", text: "globally in algorithmic trading, IMC Prosperity, solo among 18,800+ teams" },
   { figure: "AA", text: "grades in 9 courses, including Materials Thermodynamics and Data Science & AI" },
-] as const; // [CV]
+  { figure: "1%", text: "State Topper (top 1%), National Standard Examination in Physics 2024" }, // [LI]
+  { figure: "6", text: "Maharashtra rank, MSCE Scholarship" }, // [LI]
+] as const; // [CV] unless tagged
 
 export const distinctions = [
   "Winner, Metamorph creative research ideation competition, EnPOWER IIT Bombay",
@@ -216,7 +345,10 @@ export const distinctions = [
   "3rd place, MAA American Mathematics Competition (2021)",
   "High Distinction, International Chemistry Quiz, Royal Australian Chemical Institute",
   "Silver and Gold medals, Dr. Homi Bhabha Balvaidnyanik competition",
-]; // [CV]
+  "Speaker, TEDxYouth @ St. John's Universal School", // [LI]
+  "2nd Prize, iStories inter-school competition, for “The Gleam of the Moonlight”", // [WOW]
+  "Taekwondo, 5th Kup", // [LI]
+]; // [CV] unless tagged
 
 export const service = [
   { role: "Coordinator, Techfest", date: "Dec 2025 – 2026", text: "Content for The Nexus, Techfest's newsletter channel on LinkedIn." },
